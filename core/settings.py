@@ -29,7 +29,7 @@ SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['npasdevsbelem.pythonanywhere.com']
 
 
 # Application definition
@@ -138,10 +138,12 @@ AUTH_USER_MODEL = "usuarios.Usuario"
 # Tipo padrão das chaves primárias
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# MEDIA_ROOT = '/home/sigezb/sigezb/media'
-# MEDIA_URL = '/media/'
-# STATIC_ROOT = '/home/sigezb/sigezb/static'
-# STATIC_URL = '/static/'
+# default static files settings for PythonAnywhere.
+# see https://help.pythonanywhere.com/pages/DjangoStaticFiles for more info
+MEDIA_ROOT = '/home/npasdevsbelem/npasdevsbelem/media'
+MEDIA_URL = '/media/'
+STATIC_ROOT = '/home/npasdevsbelem/npasdevsbelem/static'
+STATIC_URL = '/static/'
 
 # Exemplo usando Gmail
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
