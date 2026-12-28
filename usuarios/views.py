@@ -19,10 +19,14 @@ def cadastrar_usuario(request):
 
     if request.method == "POST":
 
-        username = " ".join(request.POST.get("username", "").strip().split())
+        username = request.POST.get("username", "").strip()
         email = " ".join(request.POST.get("email", "").strip().split())
         password1 = request.POST.get("password")
         password2 = request.POST.get("password2")
+
+        if not username or any(c.isspace() for c in username):
+            messages.error(request, "O nome de usuário não pode conter espaços.")
+            return render(request, "usuarios/cadastrar_usuario.html")
         
         if password1 != password2:
             messages.error(request, "As senhas não coincidem.")
